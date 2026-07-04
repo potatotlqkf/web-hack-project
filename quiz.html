@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>퀴즈 프로그램</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    width:600px;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+}
+
+#question{
+    font-size:22px;
+    margin:20px 0;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin:8px 0;
+    font-size:18px;
+    cursor:pointer;
+    border:none;
+    border-radius:8px;
+    background:#4CAF50;
+    color:white;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+#result{
+    margin-top:20px;
+    font-size:20px;
+    text-align:center;
+    font-weight:bold;
+}
+
+#nextBtn{
+    background:#2196F3;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>객관식 퀴즈</h1>
+
+<div id="question"></div>
+
+<div id="choices"></div>
+
+<div id="result"></div>
+
+<button id="nextBtn" onclick="nextQuestion()">다음 문제</button>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+question:"대한민국의 수도는?",
+choices:["서울","부산","대전","광주"],
+answer:0
+},
+
+{
+question:"2 + 5 = ?",
+choices:["5","6","7","8"],
+answer:2
+},
+
+{
+question:"HTML의 약자는?",
+choices:[
+"Hyper Text Markup Language",
+"High Text Machine Language",
+"Home Tool Markup Language",
+"Hyper Tool Multi Language"
+],
+answer:0
+},
+
+{
+question:"CSS의 역할은?",
+choices:[
+"디자인",
+"데이터베이스",
+"서버",
+"운영체제"
+],
+answer:0
+}
+
+];
+
+let current=0;
+let score=0;
+
+const question=document.getElementById("question");
+const choices=document.getElementById("choices");
+const result=document.getElementById("result");
+
+function loadQuestion(){
+
+result.innerHTML="";
+
+question.innerHTML=(current+1)+". "+quiz[current].question;
+
+choices.innerHTML="";
+
+quiz[current].choices.forEach((choice,index)=>{
+
+let btn=document.createElement("button");
+
+btn.innerHTML=choice;
+
+btn.onclick=()=>checkAnswer(index);
+
+choices.appendChild(btn);
+
+});
+
+}
+
+function checkAnswer(index){
+
+let buttons=document.querySelectorAll("#choices button");
+
+buttons.forEach(btn=>btn.disabled=true);
+
+if(index===quiz[current].answer){
+
+score++;
+
+result.innerHTML="⭕ 정답입니다!";
+
+result.style.color="green";
+
+}else{
+
+result.innerHTML="❌ 오답입니다.<br>정답 : "
++quiz[current].choices[quiz[current].answer];
+
+result.style.color="red";
+
+}
+
+}
+
+function nextQuestion(){
+
+current++;
+
+if(current<quiz.length){
+
+loadQuestion();
+
+}else{
+
+question.innerHTML="퀴즈 종료!";
+
+choices.innerHTML="";
+
+result.innerHTML="최종 점수 : "+score+" / "+quiz.length;
+
+document.getElementById("nextBtn").innerHTML="다시하기";
+
+document.getElementById("nextBtn").onclick=function(){
+
+location.reload();
+
+}
+
+}
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
